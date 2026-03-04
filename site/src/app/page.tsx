@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -105,43 +106,57 @@ export default function HomePage() {
   return (
     <>
       {/* ── HERO ─────────────────────────────────────────────────── */}
-      <section className="kv-hero-bg text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
-          <div className="max-w-3xl">
-            <Badge className="mb-6 bg-[#00a28d]/20 text-[#4dd9c5] border-[#00a28d]/30 hover:bg-[#00a28d]/20">
-              #1 platform voor de makelaardij · 750+ kantoren
-            </Badge>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight mb-6">
-              Meer deals.{" "}
-              <span className="text-[#00a28d]">Minder handwerk.</span>
-              <br />
-              Zo werkt KeyVue.
-            </h1>
-            <p className="text-lg sm:text-xl text-white/70 leading-relaxed mb-10 max-w-2xl">
-              Alle leads op één plek, opvolging loopt automatisch en je hebt altijd zicht op wat er speelt. Gebouwd voor makelaars, hypotheek- en assurantieadviseurs.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Button
-                size="lg"
-                className="bg-[#00a28d] hover:bg-[#007d6e] text-white text-base px-8 h-12"
-                asChild
-              >
-                <Link href="/demo">
-                  Plan een gratis demo <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                className="border-white/20 text-white bg-white/5 hover:bg-white/10 text-base px-8 h-12"
-                asChild
-              >
-                <Link href="/functies">Bekijk alle functies</Link>
-              </Button>
+      <section className="kv-hero-bg text-white overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <Badge className="mb-6 bg-[#00a28d]/20 text-[#4dd9c5] border-[#00a28d]/30 hover:bg-[#00a28d]/20">
+                #1 platform voor de makelaardij · 750+ kantoren
+              </Badge>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight mb-6">
+                Meer deals.{" "}
+                <span className="text-[#00a28d]">Minder handwerk.</span>
+                <br />
+                Zo werkt KeyVue.
+              </h1>
+              <p className="text-lg sm:text-xl text-white/70 leading-relaxed mb-10">
+                Alle leads op één plek, opvolging loopt automatisch en je hebt altijd zicht op wat er speelt. Gebouwd voor makelaars, hypotheek- en assurantieadviseurs.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Button
+                  size="lg"
+                  className="bg-[#00a28d] hover:bg-[#007d6e] text-white text-base px-8 h-12"
+                  asChild
+                >
+                  <Link href="/demo">
+                    Plan een gratis demo <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="border-white/20 text-white bg-white/5 hover:bg-white/10 text-base px-8 h-12"
+                  asChild
+                >
+                  <Link href="/functies">Bekijk alle functies</Link>
+                </Button>
+              </div>
+              <p className="mt-4 text-sm text-white/40">
+                Vrijblijvend · geen verplichtingen · opzegbaar per periode
+              </p>
             </div>
-            <p className="mt-4 text-sm text-white/40">
-              Vrijblijvend · geen verplichtingen · opzegbaar per periode
-            </p>
+            <div className="relative hidden lg:block">
+              <div className="rounded-2xl overflow-hidden shadow-2xl border border-white/10">
+                <Image
+                  src="/images/hero-screenshot.jpg"
+                  alt="KeyVue dashboard"
+                  width={900}
+                  height={600}
+                  className="w-full h-auto"
+                  priority
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>

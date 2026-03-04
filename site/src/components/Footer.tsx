@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Separator } from "@/components/ui/separator";
 import { Phone, Mail, MapPin } from "lucide-react";
 
@@ -29,11 +30,8 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
           {/* Brand */}
           <div className="lg:col-span-2">
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 rounded-lg bg-[#00a28d] flex items-center justify-center">
-                <span className="text-white font-bold text-sm">KV</span>
-              </div>
-              <span className="font-bold text-xl">KeyVue</span>
+            <div className="mb-4">
+              <Image src="/images/keyvue-logo.svg" alt="KeyVue" width={120} height={40} className="brightness-0 invert" />
             </div>
             <p className="text-sm text-white/60 leading-relaxed max-w-sm mb-6">
               Het #1 CRM en Marketing Automation platform voor makelaars,

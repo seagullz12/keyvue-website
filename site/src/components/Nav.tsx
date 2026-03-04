@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Menu, Phone, ChevronDown } from "lucide-react";
@@ -32,11 +33,8 @@ export function Nav() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-[#00a28d] flex items-center justify-center">
-              <span className="text-white font-bold text-sm">KV</span>
-            </div>
-            <span className="font-bold text-xl text-foreground">KeyVue</span>
+          <Link href="/" className="flex items-center">
+            <Image src="/images/keyvue-logo.svg" alt="KeyVue" width={120} height={40} priority />
           </Link>
 
           {/* Desktop nav */}

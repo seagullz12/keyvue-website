@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -21,7 +22,7 @@ export default function OverOnsPage() {
 
       <section className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-16 items-start">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
               <h2 className="text-3xl font-bold tracking-tight mb-6">Waarom KeyVue bestaat</h2>
               <div className="flex flex-col gap-5 text-muted-foreground text-lg leading-relaxed">
@@ -35,22 +36,35 @@ export default function OverOnsPage() {
                   We zijn geen generiek CRM dat toevallig ook voor makelaars wordt verkocht. De Realworks-koppeling, de workflows en de rapportages zijn gebouwd op basis van hoe makelaars echt werken.
                 </p>
               </div>
+              <div className="grid grid-cols-2 gap-4 mt-8">
+                {[
+                  { icon: Users, title: "750+ kantoren", desc: "Makelaars en adviseurs vertrouwen op KeyVue." },
+                  { icon: MapPin, title: "100% Nederlands", desc: "Gebouwd, gehost en ondersteund vanuit Nederland." },
+                  { icon: Server, title: "99.9% uptime", desc: "Hosted in Amsterdam en Delft." },
+                  { icon: Shield, title: "AVG-proof", desc: "Privacy staat altijd voorop. Jouw data is veilig." },
+                ].map((item) => (
+                  <Card key={item.title} className="border shadow-sm">
+                    <CardContent className="p-5">
+                      <item.icon className="h-5 w-5 text-[#00a28d] mb-2" />
+                      <h3 className="font-semibold text-sm mb-1">{item.title}</h3>
+                      <p className="text-xs text-muted-foreground leading-relaxed">{item.desc}</p>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+              <div className="flex items-center gap-6 mt-8">
+                <Image src="/images/cert-iso27001.png" alt="ISO 27001" width={60} height={60} className="object-contain opacity-70" />
+                <Image src="/images/cert-nen7510.png" alt="NEN 7510" width={60} height={60} className="object-contain opacity-70" />
+              </div>
             </div>
-            <div className="grid grid-cols-2 gap-4">
-              {[
-                { icon: Users, title: "750+ kantoren", desc: "Makelaars, hypotheek- en assurantieadviseurs vertrouwen op KeyVue." },
-                { icon: MapPin, title: "100% Nederlands", desc: "Gebouwd, gehost en ondersteund vanuit Nederland." },
-                { icon: Server, title: "99.9% uptime", desc: "Hosted in Amsterdam en Delft. Zelfherstellende infrastructuur." },
-                { icon: Shield, title: "AVG-proof", desc: "Privacy staat altijd voorop. Jouw data is veilig bij ons." },
-              ].map((item) => (
-                <Card key={item.title} className="border shadow-sm">
-                  <CardContent className="p-6">
-                    <item.icon className="h-6 w-6 text-[#00a28d] mb-3" />
-                    <h3 className="font-semibold mb-1">{item.title}</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
-                  </CardContent>
-                </Card>
-              ))}
+            <div className="rounded-2xl overflow-hidden shadow-xl">
+              <Image
+                src="/images/kv-office.png"
+                alt="KeyVue kantoor"
+                width={800}
+                height={600}
+                className="w-full h-auto object-cover"
+              />
             </div>
           </div>
         </div>

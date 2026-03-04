@@ -1,7 +1,7 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import {
   ArrowRight, BarChart3, Bot, CheckCircle2, FileText,
@@ -12,6 +12,7 @@ const modules = [
   {
     id: "leads",
     icon: Users,
+    screenshot: "/images/screenshot-leads.png",
     title: "Lead management",
     subtitle: "Eén overzicht voor alle leads.",
     desc: "Breng al je leads samen vanuit alle bronnen — website, portalen, Realworks, telefoon. Volg elke lead door de hele funnel, wijs ze toe aan collega's en zie precies wat er speelt.",
@@ -26,6 +27,7 @@ const modules = [
   {
     id: "automation",
     icon: Zap,
+    screenshot: "/images/screenshot-automation.png",
     title: "Marketing Automation",
     subtitle: "Opvolging die niet vergeet.",
     desc: "Stel workflows in en KeyVue doet de rest. Automatische e-mails, taakherinneringen, leadscoring — allemaal zonder dat jij er elke keer naar hoeft te kijken.",
@@ -40,6 +42,7 @@ const modules = [
   {
     id: "rapportages",
     icon: BarChart3,
+    screenshot: "/images/screenshot-rapportages.png",
     title: "Rapportages & Power BI",
     subtitle: "Microsoft Power BI, zonder aparte licentie.",
     desc: "Power BI zit standaard in KeyVue. Je opent het dashboard en de data staat er al in — jouw leads, jouw team, jouw pipeline.",
@@ -54,6 +57,7 @@ const modules = [
   {
     id: "realworks",
     icon: Plug,
+    screenshot: "/images/screenshot-realworks.png",
     title: "Realworks koppeling",
     subtitle: "Wat in Realworks staat, staat in KeyVue.",
     desc: "De koppeling werkt in beide richtingen. Objecten, klantdata en leads zijn gesynchroniseerd. Je voert iets één keer in, en dat is het.",
@@ -68,6 +72,7 @@ const modules = [
   {
     id: "dashboard",
     icon: LayoutDashboard,
+    screenshot: "/images/screenshot-dashboard.png",
     title: "Persoonlijk dashboard",
     subtitle: "Iedereen ziet wat hij of zij nodig heeft.",
     desc: "Van directeur tot makelaar — ieder teamlid heeft zijn eigen overzicht. Taken, leads, afspraken en prestaties op één scherm.",
@@ -82,6 +87,7 @@ const modules = [
   {
     id: "docflow",
     icon: FileText,
+    screenshot: "/images/screenshot-docflow.png",
     title: "DocFlow — Dynamische documenten",
     subtitle: "Van Realworks-data naar PDF in seconden.",
     desc: "Genereer woningbrochures, offertes en andere documenten automatisch op basis van realtime Realworks-data. Gebruik je eigen sjablonen of kies uit de gratis bibliotheek.",
@@ -96,6 +102,7 @@ const modules = [
   {
     id: "pipeline",
     icon: Layers,
+    screenshot: "/images/screenshot-pipeline.png",
     title: "Sales pijplijnen",
     subtitle: "Stuur je sales aan, niet bijhouden.",
     desc: "Definieer je eigen fases, stel doelen per fase in en zie precies waar leads in de funnel zitten. Inclusief commissie-inzicht.",
@@ -110,6 +117,7 @@ const modules = [
   {
     id: "ai",
     icon: Bot,
+    screenshot: "/images/screenshot-ai.png",
     title: "AI-assistent",
     subtitle: "AI als onderdeel van het platform.",
     desc: "KeyVue's AI helpt je leads prioriteren, e-mails schrijven en kansen in de pipeline signaleren. Je hoeft er niets extra voor aan te schaffen.",
@@ -164,14 +172,15 @@ export default function FunctiesPage() {
                     ))}
                   </ul>
                 </div>
-                <Card className="border-0 shadow-md bg-gray-50">
-                  <CardContent className="p-10 flex items-center justify-center min-h-[280px]">
-                    <div className="text-center text-muted-foreground">
-                      <mod.icon className="h-16 w-16 text-[#00a28d]/20 mx-auto mb-4" />
-                      <p className="text-sm">{mod.title} — live demo beschikbaar</p>
-                    </div>
-                  </CardContent>
-                </Card>
+                <div className="rounded-2xl overflow-hidden shadow-xl border bg-gray-50">
+                  <Image
+                    src={mod.screenshot}
+                    alt={mod.title}
+                    width={800}
+                    height={500}
+                    className="w-full h-auto object-cover"
+                  />
+                </div>
                 {i < modules.length - 1 && <Separator className="lg:col-span-2 mt-8" />}
               </div>
             ))}
