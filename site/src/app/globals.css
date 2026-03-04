@@ -143,7 +143,7 @@
 }
 
 .kv-gradient-text {
-  background: linear-gradient(135deg, #00a28d 0%, #007d6e 100%);
+  background: linear-gradient(135deg, #00a28d 0%, #4dd9c5 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -155,4 +155,31 @@
 
 .kv-section-accent {
   background: linear-gradient(135deg, #e6f7f5 0%, #f0fffe 100%);
+}
+
+.kv-dot-grid {
+  background-image: radial-gradient(circle, #00a28d18 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.kv-feature-card {
+  @apply border-0 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5;
+}
+
+.kv-browser-chrome {
+  @apply rounded-xl overflow-hidden shadow-2xl;
+}
+
+.kv-browser-bar {
+  background: #1a2535;
+  @apply flex items-center gap-3 px-4 py-3;
+}
+
+.kv-browser-dots {
+  @apply flex gap-1.5;
+}
+
+.kv-browser-url {
+  background: rgba(15, 25, 35, 0.7);
+  @apply flex-1 rounded px-3 py-0.5 text-xs text-white/30 text-center;
 }

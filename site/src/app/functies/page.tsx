@@ -172,14 +172,24 @@ export default function FunctiesPage() {
                     ))}
                   </ul>
                 </div>
-                <div className="rounded-2xl overflow-hidden shadow-xl border bg-gray-50">
-                  <Image
-                    src={mod.screenshot}
-                    alt={mod.title}
-                    width={800}
-                    height={500}
-                    className="w-full h-auto object-cover"
-                  />
+                <div className="kv-browser-chrome border border-gray-200/80 shadow-xl">
+                  <div className="kv-browser-bar">
+                    <div className="kv-browser-dots">
+                      <div className="w-3 h-3 rounded-full bg-[#ff5f57]" />
+                      <div className="w-3 h-3 rounded-full bg-[#febc2e]" />
+                      <div className="w-3 h-3 rounded-full bg-[#28c840]" />
+                    </div>
+                    <div className="kv-browser-url">app.keyvue.nl</div>
+                  </div>
+                  <div className="relative w-full h-[300px] bg-gray-50">
+                    <Image
+                      src={mod.screenshot}
+                      alt={mod.title}
+                      fill
+                      className="object-cover object-top"
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                    />
+                  </div>
                 </div>
                 {i < modules.length - 1 && <Separator className="lg:col-span-2 mt-8" />}
               </div>

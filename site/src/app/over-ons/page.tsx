@@ -57,14 +57,16 @@ export default function OverOnsPage() {
                 <Image src="/images/cert-nen7510.png" alt="NEN 7510" width={60} height={60} className="object-contain opacity-70" />
               </div>
             </div>
-            <div className="rounded-2xl overflow-hidden shadow-xl">
-              <Image
-                src="/images/kv-office.png"
-                alt="KeyVue kantoor"
-                width={800}
-                height={600}
-                className="w-full h-auto object-cover"
-              />
+            <div className="rounded-2xl overflow-hidden shadow-xl self-stretch">
+              <div className="relative w-full h-full min-h-[400px]">
+                <Image
+                  src="/images/kv-office.png"
+                  alt="KeyVue kantoor"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
+              </div>
             </div>
           </div>
         </div>
