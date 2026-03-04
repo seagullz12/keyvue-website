@@ -1,0 +1,12 @@
+# Node
+site/node_modules/
+site/.next/
+site/.vercel/
+
+# Python
+__pycache__/
+*.pyc
+pages/
+
+# Misc
+.DS_Store
